@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aadvik IT Solution</title>
+  <meta name="description" content="Aadvik IT Solution - Web development, IT support, digital solutions" />
+  <link rel="icon" href="data:;base64,iVBORw0KGgo="> 
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--accent:#0ea5a4;--dark:#0f172a;--muted:#6b7280;--card:#ffffff}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;color:var(--dark);background:linear-gradient(180deg,#f8fafc, #ffffff)}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7dd3fc);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav{display:flex;gap:18px;align-items:center}
+    .cta{background:var(--accent);color:white;padding:10px 14px;border-radius:8px;font-weight:600}
+    .menu-btn{display:none}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:32px;align-items:center;padding:36px 0}
+    .hero h1{font-size:34px;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 20px;line-height:1.5}
+    .hero .actions{display:flex;gap:12px}
+    .card{background:var(--card);border-radius:12px;box-shadow:0 6px 18px rgba(15,23,42,0.08);padding:18px}
+
+    /* Services */
+    .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:28px 0}
+    .service{padding:18px;border-radius:10px;border:1px solid #eef2f6;background:linear-gradient(180deg,#fff,#fbfdff)}
+    .service h3{margin:8px 0}
+    .service p{color:var(--muted);font-size:14px}
+
+    /* About */
+    .about{display:flex;gap:20px;align-items:center;margin:36px 0}
+    .about img{width:260px;border-radius:12px;object-fit:cover}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    label{display:block;font-size:13px;margin-bottom:6px}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid #e6edf3;font-size:14px}
+    button.primary{background:var(--accent);color:white;padding:10px 14px;border:none;border-radius:8px;font-weight:600}
+
+    footer{padding:26px 0;color:var(--muted);font-size:14px;border-top:1px solid #eef2f6;margin-top:36px}
+
+    /* Responsive */
+    @media (max-width:920px){
+      .hero{grid-template-columns:1fr}
+      .about{flex-direction:column}
+      .contact-grid{grid-template-columns:1fr}
+      nav{display:none}
+      .menu-btn{display:block;background:#111827;color:white;padding:8px 10px;border-radius:8px}
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <div class="brand">
+      <div class="logo">A</div>
+      <div>
+        <div style="font-weight:700">Aadvik IT Solution</div>
+        <div style="font-size:12px;color:var(--muted)">Digital products • Web • Support</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="cta" href="#contact">Get Quote</a>
+    </nav>
+
+    <button class="menu-btn" aria-expanded="false" onclick="toggleMobileMenu(this)">Menu</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Professional Web & IT services for small businesses</h1>
+        <p>Hum Aadvik IT Solution me modern websites, reliable IT support aur digital solutions banate hain — jo aapke business ko grow karte hain. Responsive websites, e‑commerce, SEO-ready code aur continuous support.</p>
+        <div class="actions">
+          <a href="#contact" class="cta">Request Quote</a>
+          <a href="#services" style="padding:10px 12px;border-radius:8px;border:1px solid #e6edf3;font-weight:600">Explore Services</a>
+        </div>
+
+        <div style="margin-top:20px" class="card">
+          <strong>Popular:</strong>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+            <span style="font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid #eef2f6">Website Design</span>
+            <span style="font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid #eef2f6">E‑commerce</span>
+            <span style="font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid #eef2f6">Hosting & Support</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h3>Quick Quote</h3>
+        <p style="color:var(--muted);font-size:14px;margin-top:6px">Fill basic details, hum aapse contact karenge.</p>
+        <form id="quickQuote" onsubmit="submitQuote(event)">
+          <label for="name">Name</label>
+          <input id="name" name="name" placeholder="Your name" required />
+          <label for="email" style="margin-top:10px">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+          <label for="budget" style="margin-top:10px">Budget</label>
+          <select id="budget" name="budget">
+            <option value="<10k">Under ₹10,000</option>
+            <option value="10-50k">₹10,000 - ₹50,000</option>
+            <option value=">50k">Above ₹50,000</option>
+          </select>
+          <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+            <button type="submit" class="primary">Send</button>
+          </div>
+        </form>
+      </aside>
+    </section>
+
+    <section id="services">
+      <h2>Services</h2>
+      <div class="services">
+        <div class="service">
+          <h3>Website Development</h3>
+          <p>Responsive websites using modern HTML/CSS/JS — fast, SEO-friendly and mobile first.</p>
+        </div>
+        <div class="service">
+          <h3>E‑Commerce</h3>
+          <p>Online store setup, payment integration and product management systems that scale.</p>
+        </div>
+        <div class="service">
+          <h3>Branding & UI/UX</h3>
+          <p>Minimal, conversion-focused design — logo, color systems and design handoffs.</p>
+        </div>
+        <div class="service">
+          <h3>Managed Hosting & Support</h3>
+          <p>Reliable hosting, backups, security updates and 24/7 support options.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div>
+        <h2>About Aadvik IT Solution</h2>
+        <p style="color:var(--muted);line-height:1.6">Humari team choti but experienced hai — small businesses aur startups ke liye pragmatic digital solutions banate hain. Hum focus karte hain speed, reliability aur clear communication par.</p>
+        <ul style="color:var(--muted);line-height:1.6">
+          <li>Custom websites tailored to your needs</li>
+          <li>Transparent pricing and milestone-based delivery</li>
+          <li>After-launch support and maintenance</li>
+        </ul>
+      </div>
+      <img src="https://images.unsplash.com/photo-1526378724652-2f02f9d6e24b?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="team"/>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="card">
+        <div class="contact-grid">
+          <div>
+            <p style="margin:0">Office: Aadvik IT Solution</p>
+            <p style="margin:0;color:var(--muted)">Email: hello@aadvik.com</p>
+            <p style="margin-top:12px;color:var(--muted)">Phone: +91 90000 00000</p>
+            <div style="margin-top:16px">
+              <strong>Working hours</strong>
+              <p style="color:var(--muted);margin:6px 0">Mon - Sat: 10:00 - 18:00</p>
+            </div>
+          </div>
+
+          <form onsubmit="submitContact(event)">
+            <label for="cname">Your name</label>
+            <input id="cname" required />
+            <label for="cemail" style="margin-top:10px">Email</label>
+            <input id="cemail" type="email" required />
+            <label for="message" style="margin-top:10px">Message</label>
+            <textarea id="message" rows="4" required></textarea>
+            <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+              <button class="primary" type="submit">Send message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+        <div>Aadvik IT Solution • Built with ❤️</div>
+        <div style="color:var(--muted);font-size:13px">© <span id="year"></span> Aadvik IT Solution</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function toggleMobileMenu(btn){
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', !expanded);
+      alert('Small screen: use  
